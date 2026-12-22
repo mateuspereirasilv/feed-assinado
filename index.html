@@ -205,6 +205,30 @@ footer a{color:#e3d4c1}
 .bar div b{font-family:"Cormorant Garamond";font-size:22px;font-weight:500}
 .bar .btn{padding:14px 22px;font-size:13.5px;white-space:nowrap}
 
+
+/* pop-up do Básico */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(43,31,24,.62);display:flex;align-items:center;justify-content:center;padding:18px}
+.modal[hidden]{display:none}
+.modal .box{background:var(--iv);border-radius:26px;max-width:440px;width:100%;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);max-height:94vh;overflow-y:auto}
+.modal .head{background:var(--esp);color:var(--cream);padding:26px 26px 22px;text-align:center;position:relative}
+.modal .head .label{color:var(--gold)}
+.modal .head h3{font-size:34px;margin-top:8px;line-height:1.08}
+.modal .head h3 em{color:var(--gold)}
+.modal .x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--sand);font-size:30px;line-height:1;cursor:pointer;padding:6px 10px}
+.modal .cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:22px 24px 6px}
+.modal .cmp div{border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;background:#fff}
+.modal .cmp div.on{border:2px solid var(--gold);background:var(--cream)}
+.modal .cmp small{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--car);font-weight:600}
+.modal .cmp b{display:block;font-family:"Cormorant Garamond";font-size:50px;font-weight:500;line-height:1.05}
+.modal .plus{list-style:none;margin:10px 24px 0;padding:0}
+.modal .plus li{padding:8px 0 8px 28px;position:relative;font-size:14.5px;border-top:1px solid var(--line)}
+.modal .plus li:first-child{border-top:0}
+.modal .plus li::before{content:"✓";position:absolute;left:4px;color:var(--terra);font-weight:700}
+.modal .act{padding:18px 24px 24px;text-align:center}
+.modal .act .btn{width:100%}
+.modal .act .once{display:block;font-size:12px;color:var(--car);margin-bottom:12px;letter-spacing:.04em}
+.modal .skip{display:inline-block;margin-top:14px;font-size:13px;color:var(--car);text-decoration:underline}
+
 /* responsivo */
 @media (max-width:980px){
   .pain-grid,.mod-grid,.bonus-grid{grid-template-columns:repeat(2,1fr)}
@@ -428,7 +452,7 @@ footer a{color:#e3d4c1}
           <li class="off">Coleções 04 a 07</li>
           <li class="off">7 bônus exclusivos</li>
         </ul>
-        <a class="btn ghost" href="https://pay.kiwify.com.br/xCu62oG">Quero o Básico</a>
+        <a class="btn ghost" href="https://pay.kiwify.com.br/xCu62oG" id="openUp">Quero o Básico</a>
       </div>
       <div class="plan top">
         <div class="flag">Mais escolhido</div>
@@ -499,6 +523,20 @@ footer a{color:#e3d4c1}
   Este site não é afiliado ao Facebook, Instagram, Meta ou Canva.
 </footer>
 
+
+<div class="modal" id="up" hidden role="dialog" aria-modal="true" aria-labelledby="upT">
+  <div class="box">
+    <div class="head"><button class="x" type="button" id="closeUp" aria-label="Fechar">×</button><div class="label">Antes de continuar</div><h3 id="upT">Por mais <em>R$ 17,10</em> você leva o pack completo</h3></div>
+    <div class="cmp"><div><small>Básico</small><b>84</b><small>artes</small></div><div class="on"><small>Premium</small><b>200</b><small>artes</small></div></div>
+    <ul class="plus">
+      <li>116 artes a mais, de feed e de stories</li>
+      <li>Coleções Lotar horários vagos, Datas do ano, Mostrar resultado e Pedir indicação</li>
+      <li>7 bônus exclusivos do Premium</li>
+    </ul>
+    <div class="act"><span class="once">Pagamento único em qualquer pacote</span><a class="btn" href="https://pay.kiwify.com.br/VAyKL0o">Quero o Premium por R$ 37</a><br><a class="skip" href="https://pay.kiwify.com.br/xCu62oG">Não, quero só o Básico por R$ 19,90</a></div>
+  </div>
+</div>
+
 <div class="bar" id="bar">
   <div><b>Feed Assinado</b><br>a partir de R$ 19,90 · pagamento único</div>
   <a class="btn" href="#planos">Ver pacotes</a>
@@ -511,7 +549,13 @@ footer a{color:#e3d4c1}
   function set(){bar.classList.toggle('on',pastHero&&!atPlans);}
   new IntersectionObserver(function(e){pastHero=!e[0].isIntersecting;set();}).observe(hero);
   new IntersectionObserver(function(e){atPlans=e[0].isIntersecting;set();},{threshold:.1}).observe(plans);
+  var up=document.getElementById('up');
+  document.getElementById('openUp').addEventListener('click',function(e){e.preventDefault();up.hidden=false;});
+  document.getElementById('closeUp').addEventListener('click',function(){up.hidden=true;});
+  up.addEventListener('click',function(e){if(e.target===up)up.hidden=true;});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')up.hidden=true;});
   document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(function(a){
+    if(a.id==='openUp')return;
     a.addEventListener('click',function(){try{fbq('track','InitiateCheckout');}catch(e){}});
   });
 })();
