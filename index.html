@@ -597,10 +597,6 @@ footer a{color:#e3d4c1}
   document.getElementById('closeUp').addEventListener('click',function(){up.hidden=true;});
   up.addEventListener('click',function(e){if(e.target===up)up.hidden=true;});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')up.hidden=true;});
-  document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(function(a){
-    if(a.id==='openUp')return;
-    a.addEventListener('click',function(){try{fbq('track','InitiateCheckout');}catch(e){}});
-  });
 })();
 </script>
 <script>
