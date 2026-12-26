@@ -200,12 +200,6 @@ footer{background:#2b1f18;color:#bfae9b;font-size:12.5px;text-align:center;paddi
 footer a{color:#e3d4c1}
 
 /* barra fixa */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(251,247,242,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;transform:translateY(110%);transition:transform .3s}
-.bar.on{transform:none}
-.bar div{font-size:13px;line-height:1.3}
-.bar div{min-width:0}
-.bar div b{white-space:nowrap;font-family:"Cormorant Garamond";font-size:22px;font-weight:500}
-.bar .btn{padding:14px 22px;font-size:13.5px;white-space:nowrap}
 
 
 
@@ -277,10 +271,6 @@ footer a{color:#e3d4c1}
 @media (max-width:520px){
   .wrap{padding:0 18px}
   .brand b{font-size:24px}.brand i{font-size:19px}
-  .bar{padding:10px 14px}
-  .bar div{font-size:11.5px}
-  .bar div b{font-size:19px}
-  .bar .btn{width:auto;padding:13px 18px;font-size:13px}
   .pain-grid,.mod-grid,.bonus-grid{grid-template-columns:1fr 1fr;gap:12px}
   .pcard{padding:20px 16px}
   .pcard p{font-size:14px}
@@ -581,18 +571,8 @@ footer a{color:#e3d4c1}
   </div>
 </div>
 
-<div class="bar" id="bar">
-  <div><b>Feed Assinado</b><br>a partir de R$ 19,90 · pague 1 vez</div>
-  <a class="btn" href="#planos">Ver pacotes</a>
-</div>
-
 <script>
 (function(){
-  var bar=document.getElementById('bar'),hero=document.querySelector('.hero'),plans=document.getElementById('planos');
-  var pastHero=false,atPlans=false;
-  function set(){bar.classList.toggle('on',pastHero&&!atPlans);}
-  new IntersectionObserver(function(e){pastHero=!e[0].isIntersecting;set();}).observe(hero);
-  new IntersectionObserver(function(e){atPlans=e[0].isIntersecting;set();},{threshold:.1}).observe(plans);
   var up=document.getElementById('up');
   document.getElementById('openUp').addEventListener('click',function(e){e.preventDefault();up.hidden=false;});
   document.getElementById('closeUp').addEventListener('click',function(){up.hidden=true;});
